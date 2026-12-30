@@ -1,0 +1,31 @@
+* =====================================
+* AI EDA PROJECT - CMOS INVERTER
+* First transistor-level circuit
+* =====================================
+
+* Power supply: 1.8V
+VDD vdd 0 DC 1.8
+
+* Input pulse
+VIN in 0 PULSE(0 1.8 0 100p 100p 5n 10n)
+
+* NMOS transistor: Drain Gate Source Bulk
+M_N out in 0 0 NM W=1u L=180n
+
+* PMOS transistor: Drain Gate Source Bulk
+M_P out in vdd vdd PM W=2u L=180n
+
+* Output load
+CLOAD out 0 10f
+
+* Simplified educational transistor models
+.model NM NMOS (LEVEL=1 VTO=0.45 KP=120u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.45 KP=50u LAMBDA=0.02)
+
+* Transient simulation
+.control
+tran 50p 40n
+set wr_singlescale
+set wr_vecnames
+wrdata inverter_waveform.txt v(in) v(out)
+.endc

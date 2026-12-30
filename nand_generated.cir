@@ -1,0 +1,28 @@
+
+* Two-input CMOS NAND gate
+VDD vdd 0 DC 1.8
+
+VA a 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+VB b 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+* PMOS transistors in parallel
+MP1 y a vdd vdd PM W=2u L=180n
+MP2 y b vdd vdd PM W=2u L=180n
+
+* NMOS transistors in series
+MN1 y a n1 0 NM W=1u L=180n
+MN2 n1 b 0 0 NM W=1u L=180n
+
+CLOAD y 0 10f
+
+.model NM NMOS (LEVEL=1 VTO=0.45 KP=120u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.45 KP=50u LAMBDA=0.02)
+
+.control
+tran 50p 80n
+set wr_singlescale
+set wr_vecnames
+wrdata nand_waveform.txt v(a) v(b) v(y)
+.endc
+
+.end
